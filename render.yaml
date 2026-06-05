@@ -1,0 +1,32 @@
+# Render Blueprint — https://render.com/docs/blueprint-spec
+# Deploy: connect repo → Render reads this file → Web Service (Docker)
+
+services:
+  - type: web
+    name: business-data-formatter
+    runtime: docker
+    plan: free
+    region: oregon
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /_stcore/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12"
+      - key: OUTPUT_DIR
+        value: /app/output
+      - key: MAX_FILE_SIZE_MB
+        value: "10"
+      - key: MAX_ROWS
+        value: "100000"
+      - key: MAX_COLUMNS
+        value: "100"
+      - key: SESSION_TTL_HOURS
+        value: "24"
+      - key: PREVIEW_ROWS
+        value: "100"
+      # PORT is injected automatically by Render — do not set manually
+    disk:
+      name: bdf-output
+      mountPath: /app/output
+      sizeGB: 1

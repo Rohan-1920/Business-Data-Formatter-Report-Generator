@@ -1,0 +1,27 @@
+name: Docker Build
+
+on:
+  push:
+    branches: [main, master]
+    tags: ["v*"]
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  build-and-smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build Docker image
+        run: docker build -t business-data-formatter:ci .
+
+      - name: Run container smoke test
+        run: |
+          docker run -d --name bdf-ci -p 8501:8501 \
+            -e OUTPUT_DIR=/app/output \
+            business-data-formatter:ci
+          sleep 25
+          curl -f http://localhost:8501/_stcore/health
+          docker logs bdf-ci
+          docker stop bdf-ci

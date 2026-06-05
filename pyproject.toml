@@ -1,0 +1,52 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "business-data-formatter"
+version = "0.1.0"
+description = "Business Data Formatter & Report Generator"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "streamlit>=1.32.0",
+    "pandas>=2.1.0",
+    "openpyxl>=3.1.0",
+    "matplotlib>=3.8.0",
+    "reportlab>=4.0.0",
+    "python-dotenv>=1.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-cov>=4.1.0",
+]
+
+# Production deps: requirements.txt | Dev: requirements-dev.txt
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+markers = [
+    "unit: Unit tests (fast, isolated)",
+    "integration: Integration tests (cross-module)",
+    "edge: Edge cases and boundaries",
+    "invalid: Invalid file and security tests",
+    "performance: Performance SLA tests",
+    "uat: User acceptance scenarios",
+    "slow: Slow tests excluded from fast CI",
+]
+addopts = "-ra --strict-markers"
+filterwarnings = ["ignore::DeprecationWarning"]
+
+[tool.coverage.run]
+source = ["src/business_data_formatter"]
+omit = ["*/app/main.py"]
+
+[tool.coverage.report]
+fail_under = 70
+show_missing = true

@@ -1,0 +1,7 @@
+Customer Name,Amount,Order Date,Region,Notes
+  Acme Corp ,1200,2024-01-05,North,ok
+Beta LLC,850,05/02/2024,South,
+  Acme Corp ,1200,2024-01-05,North,ok
+Gamma Inc,,2024-03-11,East,missing amount
+,,,,
+Delta Co,not-a-number,2024-04-01,West,bad number

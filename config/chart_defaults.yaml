@@ -1,0 +1,19 @@
+max_charts: 6
+dpi: 150
+figwidth: 10.0
+figheight: 6.0
+style: ggplot
+title_fontsize: 14
+label_fontsize: 11
+max_categories_bar: 20
+max_categories_pie: 8
+max_line_points: 2000
+large_dataset_row_threshold: 5000
+aggregation_sample_rows: 10000
+color_palette:
+  - "#2563EB"
+  - "#059669"
+  - "#D97706"
+  - "#DC2626"
+  - "#7C3AED"
+  - "#0891B2"

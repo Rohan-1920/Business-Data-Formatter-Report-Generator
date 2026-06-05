@@ -1,0 +1,6 @@
+name,amount,order_date,region
+  Acme Corp ,1200,2024-01-05,North
+Beta LLC,850,05/02/2024,South
+Acme Corp ,1200,2024-01-05,North
+Gamma Inc,,2024-03-11,East
+Delta Co,430,2024-04-01,West

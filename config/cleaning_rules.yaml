@@ -1,0 +1,13 @@
+trim_whitespace: true
+normalize_column_names: true
+remove_empty_rows: true
+remove_duplicates: true
+duplicate_keep: first
+missing_strategy: auto
+numeric_fill: median
+categorical_fill: mode
+max_missing_ratio_for_drop_column: 0.5
+date_target_format: "%Y-%m-%d"
+date_columns: auto
+convert_numeric: true
+detect_invalid_records: true

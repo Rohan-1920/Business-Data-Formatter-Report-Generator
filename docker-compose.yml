@@ -1,0 +1,31 @@
+# Local production-like run: docker compose up --build
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: business-data-formatter:latest
+    container_name: bdf-report-generator
+    ports:
+      - "8501:8501"
+    environment:
+      - OUTPUT_DIR=/app/output
+      - MAX_FILE_SIZE_MB=10
+      - MAX_ROWS=100000
+      - MAX_COLUMNS=100
+      - SESSION_TTL_HOURS=24
+    env_file:
+      - path: .env
+        required: false
+    volumes:
+      - bdf-output:/app/output
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8501/_stcore/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+volumes:
+  bdf-output:

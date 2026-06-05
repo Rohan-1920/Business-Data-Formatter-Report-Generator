@@ -1,0 +1,13 @@
+title: "Data Processing Report"
+company_name: "Business Data Formatter"
+author: "Automated Report Generator"
+include_executive_summary: true
+include_dataset_summary: true
+include_statistical_analysis: true
+include_charts: true
+include_recommendations: true
+include_data_sample: true
+sample_rows: 15
+primary_color: "#1E3A5F"
+accent_color: "#2563EB"
+footer_text: "Confidential — Generated automatically. Do not distribute without review."
